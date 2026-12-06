@@ -87,13 +87,13 @@
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === f)); });
       if (showAll) {
         showAll.hidden = shown >= total;
-        showAll.textContent = 'Show all ' + total + ' examples';
+        showAll.textContent = 'Show all ' + total + ' samples';
       }
       if (status && announce) {
         var label = filterBar.querySelector('[data-filter="' + f + '"]').firstChild.textContent.trim();
         status.textContent = f === 'all'
-          ? 'Showing ' + shown + ' of ' + total + ' examples.'
-          : 'Showing ' + shown + ' ' + label.toLowerCase() + ' examples.';
+          ? 'Showing ' + shown + ' of ' + total + ' samples.'
+          : 'Showing ' + shown + ' samples in ' + label + '.';
       }
     };
     filterBar.hidden = false;
@@ -117,6 +117,20 @@
       if (a) apply(a.getAttribute('data-show-filter'), true);
     });
     apply('all', false);
+  }
+
+  // ── Tools strip: pause control (the strip stays still for reduced-motion users) ──
+  var strip = document.querySelector('[data-tools-strip]');
+  var pauseBtn = document.querySelector('[data-tools-pause]');
+  if (strip && pauseBtn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    pauseBtn.hidden = false;
+    pauseBtn.addEventListener('click', function () {
+      var paused = strip.classList.toggle('is-paused');
+      pauseBtn.querySelector('span').textContent = paused ? 'Play motion' : 'Pause motion';
+      pauseBtn.querySelector('svg').innerHTML = paused
+        ? '<path d="M7 5v14l12-7z"/>'
+        : '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+    });
   }
 
   // ── Lightbox for larger views ──
