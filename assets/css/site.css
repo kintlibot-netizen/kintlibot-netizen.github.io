@@ -631,6 +631,32 @@ a.frame:hover img, button.frame:hover img, .feature:hover .frame img { transform
 }
 .shot .frame { aspect-ratio: 16 / 10.5; }
 .shot .frame.tall { aspect-ratio: 4 / 4.6; }
+/* ───────── Experience: featured current role ───────── */
+.tl.featured { grid-template-columns: 11rem minmax(0, 1fr); }
+.tl.featured .feat { padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); border-color: rgba(214, 178, 94, 0.35); }
+.feat h3 { font-size: 1.375rem; }
+.feat-lead { color: var(--text); margin-top: 0.85rem; max-width: 62ch; }
+.feat-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.75rem; }
+.feat-list li { position: relative; padding-left: 1.25rem; color: var(--text-2); font-size: var(--fs-small); line-height: 1.6; }
+.feat-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--gold); }
+.feat-list b { color: var(--text); font-weight: 600; }
+.feat-also { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--text-2); }
+@media (max-width: 860px) { .tl.featured { grid-template-columns: 1fr; } }
+
+/* ───────── Facebook case study ───────── */
+.case { margin-block: clamp(2.5rem, 2rem + 2vw, 4rem); }
+.case-head { max-width: 70ch; margin-bottom: 1.5rem; }
+.case-head h2 { font-size: var(--fs-h2); line-height: 1.08; margin: 0.5rem 0 1rem; }
+.case-head p { color: var(--text-2); }
+.case-credit { margin-top: 0.75rem; font-size: var(--fs-small); }
+.source { font-size: 0.875rem; color: var(--text-3); line-height: 1.55; max-width: 90ch; }
+.results { display: grid; gap: 1.25rem; margin-bottom: 1rem; }
+.result-shot { padding: 0.75rem; margin: 0; }
+.result-shot .frame { aspect-ratio: 1836 / 816; border: 0; background: #fff; }
+.result-shot.insights { max-width: 46rem; }
+.result-shot.insights .frame { aspect-ratio: 735 / 460; }
+.result-shot .frame img { inset: 0; max-width: none; max-height: none; width: 100%; height: 100%; object-fit: contain; border-radius: 0; box-shadow: none; }
+.result-shot figcaption { font-size: var(--fs-small); color: var(--text-2); padding: 0.75rem 0.25rem 0.25rem; }
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
 
