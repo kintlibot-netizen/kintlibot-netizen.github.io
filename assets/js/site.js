@@ -141,7 +141,7 @@
     dlg.setAttribute('aria-labelledby', 'lightbox-title');
     dlg.innerHTML =
       '<div class="lightbox-inner">' +
-        '<div class="lightbox-bar"><p class="lightbox-title" id="lightbox-title"></p>' +
+        '<div class="lightbox-bar"><p class="lightbox-title" id="lightbox-title"></p><span class="lightbox-count" aria-live="polite"></span>' +
           '<div class="lightbox-controls">' +
             '<button class="icon-btn" type="button" data-lb="prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>' +
             '<button class="icon-btn" type="button" data-lb="next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' +
@@ -154,6 +154,7 @@
     var img = dlg.querySelector('img');
     var title = dlg.querySelector('.lightbox-title');
     var caption = dlg.querySelector('.lightbox-caption');
+    var count = dlg.querySelector('.lightbox-count');
     var prevBtn = dlg.querySelector('[data-lb="prev"]');
     var nextBtn = dlg.querySelector('[data-lb="next"]');
     var group = [];
@@ -169,7 +170,7 @@
       var a = group[index];
       var thumb = a.querySelector('img');
       img.src = a.getAttribute('href');
-      img.alt = thumb ? thumb.alt : '';
+      img.alt = thumb ? thumb.alt : (a.getAttribute('data-alt') || '');
       title.textContent = a.getAttribute('data-title') || '';
       caption.textContent = a.getAttribute('data-caption') || '';
       var full = document.createElement('a');
@@ -179,6 +180,7 @@
       full.rel = 'noopener';
       caption.appendChild(full);
       prevBtn.hidden = nextBtn.hidden = group.length < 2;
+      count.textContent = group.length > 1 ? (index + 1) + ' / ' + group.length : '';
     };
     triggers.forEach(function (a) {
       a.addEventListener('click', function (e) {
